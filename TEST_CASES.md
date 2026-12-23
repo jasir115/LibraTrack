@@ -21,7 +21,7 @@ Record each result as **Pass**, **Fail**, or **Blocked**, and note the observed 
 | AUTH-04 | Wrong password | Submit the correct username with an incorrect password. | Login is rejected with a general error; protected pages remain inaccessible. | Pass |
 | AUTH-05 | Access control | In a signed-out browser/session, visit `/dashboard`, `/books`, `/members`, `/loans`, and `/reports`. | Each protected page redirects to login. | Pass |
 | AUTH-06 | Logout | Sign in, use **Sign out**, then revisit `/dashboard`. | Session is cleared and dashboard access redirects to login. | pass |
-| AUTH-07 | CSRF protection | Submit a POST form without its CSRF token (for example, remove the hidden field in browser developer tools). | Request is rejected with HTTP 400 and no data changes. | Pass |
+| AUTH-07 | CSRF protection | Submit a POST form without its CSRF token (for example, remove the hidden field in browser developer tools). | Request is rejected with HTTP 400 and no data changes. | ? |
 
 ## Dashboard
 
@@ -112,12 +112,12 @@ Then return it through the app. Do not run this against a live or valuable datab
 
 ## Result summary
 
-- Passed: 50
+- Passed: 49
 - Failed: 0
-- Not run: 0
+- Not run: 1
 - Blocked: 0
 - Notes / defects to fix:
 
 ```text
-All listed test cases passed in the final regression check.
+AUTH-07 (CSRF protection) has not been run manually yet.
 ```
