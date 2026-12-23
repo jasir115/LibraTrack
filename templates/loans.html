@@ -1,0 +1,58 @@
+{% extends 'base.html' %}{% block title %}Issue & return · LibraTrack{% endblock %}{% block content %}<div
+    class="page-heading">
+    <div>
+        <h1>Issue & return</h1>
+        <p>Loans run for 14 days. Late returns accrue ₹5 per day.</p>
+    </div>
+</div>
+<div class="panel mb-4">
+    <h2 class="mb-3">Issue a book</h2>
+    <form method="post" class="row g-3"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="col-md-5"><label class="form-label">Book</label><select class="form-select" name="book_id" required>
+                <option value="">Select book</option>{% for b in books %}<option value="{{ b.id }}" {{ 'disabled' if
+                    b.available<1 }}>{{ b.title }} ({{ b.available }} available)</option>{% endfor %}
+            </select></div>
+        <div class="col-md-5"><label class="form-label">Member</label><select class="form-select" name="member_id"
+                required>
+                <option value="">Select member</option>{% for m in members %}<option value="{{ m.id }}">{{ m.name }}
+                </option>{% endfor %}
+            </select></div>
+        <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">Issue</button></div>
+    </form>
+</div>
+<div class="panel">
+    <div class="panel-heading">
+        <h2>Currently issued</h2><span class="text-muted small">{{ loans|length }} active</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Loan ID</th>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Issued</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>{% for l in loans %}<tr>
+                    <td class="text-muted">#{{ l.id }}</td>
+                    <td class="fw-semibold">{{ l.title }}</td>
+                    <td>{{ l.name }}</td>
+                    <td>{{ l.issue_date }}</td>
+                    <td>{{ l.due_date }}</td>
+                    <td><span class="badge {{ 'badge-red' if l.display_status=='overdue' else 'badge-blue' }}">{{
+                            l.display_status|title }}</span></td>
+                    <td>
+                        <form method="post" action="{{ url_for('return_book',lid=l.id) }}"><input type="hidden"
+                                name="csrf_token" value="{{ csrf_token() }}"><button
+                                class="btn btn-sm btn-success">Return</button></form>
+                    </td>
+                </tr>{% else %}<tr>
+                    <td colspan="7" class="empty">No books are currently issued.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</div>{% endblock %}

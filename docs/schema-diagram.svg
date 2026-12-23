@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1370" viewBox="0 0 1600 1370" role="img" aria-labelledby="title desc">
+  <title id="title">LibraTrack database schema diagram</title>
+  <desc id="desc">Detailed SQLite table schema showing columns, SQL types, primary keys, foreign keys, null rules, unique constraints, defaults, and checks.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #14243a; }
+      .title { font-size: 28px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #58677a; }
+      .card { fill: #ffffff; stroke: #cad3df; stroke-width: 1.5; }
+      .head { fill: #eaf0ff; }
+      .head-auth { fill: #eef2f6; }
+      .table-name { font-size: 18px; font-weight: 700; }
+      .table-note { font-size: 12px; fill: #58677a; }
+      .column-head { font-size: 11px; font-weight: 700; letter-spacing: .07em; fill: #68778b; }
+      .field { font-family: Consolas, "Courier New", monospace; font-size: 13px; }
+      .type { font-family: Consolas, "Courier New", monospace; font-size: 12px; fill: #334861; }
+      .constraint { font-size: 12px; fill: #425268; }
+      .rowline { stroke: #e5eaf0; stroke-width: 1; }
+      .edge { fill: none; stroke: #315fce; stroke-width: 2.5; }
+      .cardinality { font-size: 12px; font-weight: 700; fill: #214aab; }
+      .note { font-size: 13px; fill: #425268; }
+    </style>
+    <marker id="schema-crowfoot" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L10,6 L1,11 M1,6 L10,6" fill="none" stroke="#315fce" stroke-width="1.7" />
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1370" fill="#f5f7fb" />
+  <text class="title" x="60" y="55">LibraTrack · Database schema</text>
+  <text class="subtitle" x="60" y="84">Column-level SQLite types and constraints · mirrors docs/database-schema.sql</text>
+
+  <!-- Foreign-key relationship lines are placed in the gaps between cards. -->
+  <path class="edge" d="M310 330 V440" marker-end="url(#schema-crowfoot)" />
+  <path class="edge" d="M610 810 V920" marker-end="url(#schema-crowfoot)" />
+  <path class="edge" d="M1100 810 V920" marker-end="url(#schema-crowfoot)" />
+
+  <!-- Categories -->
+  <g aria-label="categories schema">
+    <rect class="card" x="60" y="150" width="500" height="180" rx="13" />
+    <path class="head" d="M73 150 H547 Q560 150 560 163 V202 H60 V163 Q60 150 73 150 Z" />
+    <text class="table-name" x="80" y="180">categories</text>
+    <text class="table-note" x="80" y="196">Lookup table for optional book classification</text>
+    <text class="column-head" x="80" y="226">COLUMN</text><text class="column-head" x="250" y="226">SQL TYPE</text><text class="column-head" x="350" y="226">CONSTRAINTS</text>
+    <line class="rowline" x1="60" y1="237" x2="560" y2="237" />
+    <line class="rowline" x1="60" y1="277" x2="560" y2="277" />
+    <line class="rowline" x1="60" y1="317" x2="560" y2="317" />
+    <text class="field" x="80" y="263">id</text><text class="type" x="250" y="263">INTEGER</text><text class="constraint" x="350" y="263">PRIMARY KEY</text>
+    <text class="field" x="80" y="303">name</text><text class="type" x="250" y="303">TEXT</text><text class="constraint" x="350" y="303">NOT NULL · UNIQUE</text>
+  </g>
+
+  <!-- Users -->
+  <g aria-label="users schema">
+    <rect class="card" x="1000" y="150" width="500" height="220" rx="13" />
+    <path class="head-auth" d="M1013 150 H1487 Q1500 150 1500 163 V202 H1000 V163 Q1000 150 1013 150 Z" />
+    <text class="table-name" x="1020" y="180">users</text>
+    <text class="table-note" x="1020" y="196">Administrator authentication · separate from members</text>
+    <text class="column-head" x="1020" y="226">COLUMN</text><text class="column-head" x="1190" y="226">SQL TYPE</text><text class="column-head" x="1300" y="226">CONSTRAINTS</text>
+    <line class="rowline" x1="1000" y1="237" x2="1500" y2="237" />
+    <line class="rowline" x1="1000" y1="277" x2="1500" y2="277" />
+    <line class="rowline" x1="1000" y1="317" x2="1500" y2="317" />
+    <line class="rowline" x1="1000" y1="357" x2="1500" y2="357" />
+    <text class="field" x="1020" y="263">id</text><text class="type" x="1190" y="263">INTEGER</text><text class="constraint" x="1300" y="263">PRIMARY KEY</text>
+    <text class="field" x="1020" y="303">username</text><text class="type" x="1190" y="303">TEXT</text><text class="constraint" x="1300" y="303">NOT NULL · UNIQUE</text>
+    <text class="field" x="1020" y="343">password_hash</text><text class="type" x="1190" y="343">TEXT</text><text class="constraint" x="1300" y="343">NOT NULL</text>
+  </g>
+
+  <!-- Books -->
+  <g aria-label="books schema">
+    <rect class="card" x="60" y="440" width="700" height="370" rx="13" />
+    <path class="head" d="M73 440 H747 Q760 440 760 453 V492 H60 V453 Q60 440 73 440 Z" />
+    <text class="table-name" x="80" y="470">books</text>
+    <text class="table-note" x="80" y="486">Catalogue data; availability is calculated from active loans</text>
+    <text class="column-head" x="80" y="516">COLUMN</text><text class="column-head" x="280" y="516">SQL TYPE</text><text class="column-head" x="400" y="516">CONSTRAINTS</text>
+    <line class="rowline" x1="60" y1="527" x2="760" y2="527" />
+    <line class="rowline" x1="60" y1="565" x2="760" y2="565" /><line class="rowline" x1="60" y1="603" x2="760" y2="603" />
+    <line class="rowline" x1="60" y1="641" x2="760" y2="641" /><line class="rowline" x1="60" y1="679" x2="760" y2="679" />
+    <line class="rowline" x1="60" y1="717" x2="760" y2="717" /><line class="rowline" x1="60" y1="755" x2="760" y2="755" />
+    <line class="rowline" x1="60" y1="793" x2="760" y2="793" />
+    <text class="field" x="80" y="553">id</text><text class="type" x="280" y="553">INTEGER</text><text class="constraint" x="400" y="553">PRIMARY KEY</text>
+    <text class="field" x="80" y="591">title</text><text class="type" x="280" y="591">TEXT</text><text class="constraint" x="400" y="591">NOT NULL</text>
+    <text class="field" x="80" y="629">author</text><text class="type" x="280" y="629">TEXT</text><text class="constraint" x="400" y="629">NOT NULL</text>
+    <text class="field" x="80" y="667">isbn</text><text class="type" x="280" y="667">TEXT</text><text class="constraint" x="400" y="667">UNIQUE · nullable</text>
+    <text class="field" x="80" y="705">category_id</text><text class="type" x="280" y="705">INTEGER</text><text class="constraint" x="400" y="705">FK categories.id · nullable · ON DELETE SET NULL</text>
+    <text class="field" x="80" y="743">description</text><text class="type" x="280" y="743">TEXT</text><text class="constraint" x="400" y="743">NOT NULL · DEFAULT ''</text>
+    <text class="field" x="80" y="781">total_copies</text><text class="type" x="280" y="781">INTEGER</text><text class="constraint" x="400" y="781">NOT NULL · CHECK ≥ 0</text>
+  </g>
+
+  <!-- Members -->
+  <g aria-label="members schema">
+    <rect class="card" x="850" y="440" width="650" height="370" rx="13" />
+    <path class="head" d="M863 440 H1487 Q1500 440 1500 453 V492 H850 V453 Q850 440 863 440 Z" />
+    <text class="table-name" x="870" y="470">members</text>
+    <text class="table-note" x="870" y="486">Registered library members; not admin login accounts</text>
+    <text class="column-head" x="870" y="516">COLUMN</text><text class="column-head" x="1050" y="516">SQL TYPE</text><text class="column-head" x="1170" y="516">CONSTRAINTS</text>
+    <line class="rowline" x1="850" y1="527" x2="1500" y2="527" />
+    <line class="rowline" x1="850" y1="565" x2="1500" y2="565" /><line class="rowline" x1="850" y1="603" x2="1500" y2="603" />
+    <line class="rowline" x1="850" y1="641" x2="1500" y2="641" /><line class="rowline" x1="850" y1="679" x2="1500" y2="679" />
+    <line class="rowline" x1="850" y1="717" x2="1500" y2="717" /><line class="rowline" x1="850" y1="755" x2="1500" y2="755" />
+    <line class="rowline" x1="850" y1="793" x2="1500" y2="793" />
+    <text class="field" x="870" y="553">id</text><text class="type" x="1050" y="553">INTEGER</text><text class="constraint" x="1170" y="553">PRIMARY KEY</text>
+    <text class="field" x="870" y="591">name</text><text class="type" x="1050" y="591">TEXT</text><text class="constraint" x="1170" y="591">NOT NULL</text>
+    <text class="field" x="870" y="629">email</text><text class="type" x="1050" y="629">TEXT</text><text class="constraint" x="1170" y="629">NOT NULL · UNIQUE</text>
+    <text class="field" x="870" y="667">phone</text><text class="type" x="1050" y="667">TEXT</text><text class="constraint" x="1170" y="667">NOT NULL · DEFAULT ''</text>
+    <text class="field" x="870" y="705">address</text><text class="type" x="1050" y="705">TEXT</text><text class="constraint" x="1170" y="705">NOT NULL · DEFAULT ''</text>
+    <text class="field" x="870" y="743">membership_date</text><text class="type" x="1050" y="743">TEXT</text><text class="constraint" x="1170" y="743">NOT NULL</text>
+    <text class="field" x="870" y="781">active</text><text class="type" x="1050" y="781">INTEGER</text><text class="constraint" x="1170" y="781">NOT NULL · DEFAULT 1 · CHECK 0/1</text>
+  </g>
+
+  <!-- Loans -->
+  <g aria-label="loans schema">
+    <rect class="card" x="420" y="920" width="700" height="400" rx="13" />
+    <path class="head" d="M433 920 H1107 Q1120 920 1120 933 V972 H420 V933 Q420 920 433 920 Z" />
+    <text class="table-name" x="440" y="950">loans</text>
+    <text class="table-note" x="440" y="966">Issue/return history; a loan row is retained after return</text>
+    <text class="column-head" x="440" y="996">COLUMN</text><text class="column-head" x="620" y="996">SQL TYPE</text><text class="column-head" x="750" y="996">CONSTRAINTS</text>
+    <line class="rowline" x1="420" y1="1007" x2="1120" y2="1007" />
+    <line class="rowline" x1="420" y1="1045" x2="1120" y2="1045" /><line class="rowline" x1="420" y1="1083" x2="1120" y2="1083" />
+    <line class="rowline" x1="420" y1="1121" x2="1120" y2="1121" /><line class="rowline" x1="420" y1="1159" x2="1120" y2="1159" />
+    <line class="rowline" x1="420" y1="1197" x2="1120" y2="1197" /><line class="rowline" x1="420" y1="1235" x2="1120" y2="1235" />
+    <line class="rowline" x1="420" y1="1273" x2="1120" y2="1273" />
+    <text class="field" x="440" y="1033">id</text><text class="type" x="620" y="1033">INTEGER</text><text class="constraint" x="750" y="1033">PRIMARY KEY</text>
+    <text class="field" x="440" y="1071">book_id</text><text class="type" x="620" y="1071">INTEGER</text><text class="constraint" x="750" y="1071">NOT NULL · FK books.id</text>
+    <text class="field" x="440" y="1109">member_id</text><text class="type" x="620" y="1109">INTEGER</text><text class="constraint" x="750" y="1109">NOT NULL · FK members.id</text>
+    <text class="field" x="440" y="1147">issue_date</text><text class="type" x="620" y="1147">TEXT</text><text class="constraint" x="750" y="1147">NOT NULL</text>
+    <text class="field" x="440" y="1185">due_date</text><text class="type" x="620" y="1185">TEXT</text><text class="constraint" x="750" y="1185">NOT NULL</text>
+    <text class="field" x="440" y="1223">return_date</text><text class="type" x="620" y="1223">TEXT</text><text class="constraint" x="750" y="1223">nullable</text>
+    <text class="field" x="440" y="1261">fine_amount</text><text class="type" x="620" y="1261">REAL</text><text class="constraint" x="750" y="1261">NOT NULL · DEFAULT 0</text>
+    <text class="field" x="440" y="1299">status</text><text class="type" x="620" y="1299">TEXT</text><text class="constraint" x="750" y="1299">NOT NULL · DEFAULT issued · CHECK values</text>
+  </g>
+
+  <!-- Cardinalities are printed in the open space between related tables. -->
+  <rect x="286" y="369" width="48" height="22" rx="11" fill="#ffffff" stroke="#d6deea" />
+  <text class="cardinality" x="298" y="384">1</text>
+  <text class="note" x="344" y="384">category → books (optional category_id)</text>
+  <rect x="586" y="839" width="48" height="22" rx="11" fill="#ffffff" stroke="#d6deea" />
+  <text class="cardinality" x="598" y="854">1</text>
+  <rect x="1076" y="839" width="48" height="22" rx="11" fill="#ffffff" stroke="#d6deea" />
+  <text class="cardinality" x="1088" y="854">1</text>
+  <text class="note" x="420" y="1350">Each loan references one book and one member; each book/member may have many loan records.</text>
+</svg>

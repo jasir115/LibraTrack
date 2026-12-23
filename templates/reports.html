@@ -1,0 +1,64 @@
+{% extends 'base.html' %}{% block title %}Reports · LibraTrack{% endblock %}{% block content %}<div
+    class="page-heading">
+    <div>
+        <h1>Reports</h1>
+        <p>Review inventory, active loans and borrowing history.</p>
+    </div>
+</div>
+<div class="panel mb-3">
+    <form class="row g-2">
+        <div class="col-md-3"><select name="type" class="form-select" onchange="this.form.submit()">{% for value,label
+                in [('available','Available books'),('issued','Currently
+                issued'),('overdue','Overdue'),('history','Member history'),('inventory','Complete inventory')] %}<option value="{{ value }}" {{ 'selected'
+                    if mode==value }}>{{ label }}</option>{% endfor %}</select></div>{% if mode=='history' %}<div
+            class="col-md-3"><select class="form-select" name="member_id">
+                <option value="">All members</option>{% for m in members %}<option value="{{ m.id }}" {{ 'selected' if
+                    selected|string==m.id|string }}>{{ m.name }}</option>{% endfor %}
+            </select></div>{% endif %}<div class="col"><input class="form-control" name="q" value="{{ q }}"
+                placeholder="Filter results"></div>
+        <div class="col-auto"><button class="btn btn-outline-primary">Filter</button></div>
+    </form>
+</div>
+<div class="panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>{% if mode in ('inventory','available') %}<tr>
+                    <th>Book</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Category</th>
+                    <th>Total</th>
+                    <th>Available</th>
+                </tr>{% else %}<tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Issued</th>
+                    <th>Due</th>
+                    <th>Returned</th>
+                    <th>Fine</th>
+                    <th>Status</th>
+                </tr>{% endif %}</thead>
+            <tbody>{% for r in rows %}{% if mode in ('inventory','available') %}<tr>
+                    <td>{{ r.title }}</td>
+                    <td>{{ r.author }}</td>
+                    <td>{{ r.isbn or '—' }}</td>
+                    <td>{{ r.category or '—' }}</td>
+                    <td>{{ r.total_copies }}</td>
+                    <td>{{ r.available }}</td>
+                </tr>{% else %}<tr>
+                    <td>{{ r.title }}</td>
+                    <td>{{ r.name }}</td>
+                    <td>{{ r.issue_date }}</td>
+                    <td>{{ r.due_date }}</td>
+                    <td>{{ r.return_date or '—' }}</td>
+                    <td>₹{{ '%.0f'|format(r.fine_amount) }}</td>
+                    <td><span
+                            class="badge {{ 'badge-green' if r.return_date else ('badge-red' if r.due_date<today else 'badge-blue') }}">{{
+                            'Returned' if r.return_date else ('Overdue' if r.due_date<today else 'Issued' ) }}</span>
+                    </td>
+                </tr>{% endif %}{% else %}<tr>
+                    <td colspan="7" class="empty">No matching records.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</div>{% endblock %}

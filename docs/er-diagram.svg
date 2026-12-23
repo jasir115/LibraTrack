@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1110" viewBox="0 0 1540 1110" role="img" aria-labelledby="title desc">
+  <title id="title">LibraTrack entity relationship diagram</title>
+  <desc id="desc">SQLite tables for users, categories, books, members, and loans, with primary keys, foreign keys, and one-to-many relationships.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #14243a; }
+      .title { font-size: 28px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #58677a; }
+      .card { fill: #ffffff; stroke: #cad3df; stroke-width: 1.5; }
+      .head { fill: #eaf0ff; }
+      .head-auth { fill: #eef2f6; }
+      .table-name { font-size: 18px; font-weight: 700; }
+      .table-note { font-size: 12px; fill: #58677a; }
+      .field { font-family: Consolas, "Courier New", monospace; font-size: 13px; }
+      .detail { font-size: 12px; fill: #425268; }
+      .rowline { stroke: #e5eaf0; stroke-width: 1; }
+      .edge { fill: none; stroke: #315fce; stroke-width: 2.5; }
+      .edge-auth { fill: none; stroke: #7d8da2; stroke-width: 2; stroke-dasharray: 7 6; }
+      .cardinality { font-size: 12px; font-weight: 700; fill: #214aab; }
+      .footnote { font-size: 13px; fill: #425268; }
+      .legend { font-size: 12px; fill: #425268; }
+    </style>
+    <marker id="crowfoot" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1 L10,6 L1,11 M1,6 L10,6" fill="none" stroke="#315fce" stroke-width="1.7" />
+    </marker>
+  </defs>
+
+  <rect width="1540" height="1110" fill="#f5f7fb" />
+  <text class="title" x="60" y="55">LibraTrack · Entity relationship diagram</text>
+  <text class="subtitle" x="60" y="84">SQLite data model · field types and constraints match database.py</text>
+
+  <!-- Relationship lines are drawn behind the table cards. -->
+  <path class="edge" d="M415 266 H480" marker-end="url(#crowfoot)" />
+  <path class="edge" d="M815 470 V555 H1045 V630" marker-end="url(#crowfoot)" />
+  <path class="edge" d="M505 812 H700" marker-end="url(#crowfoot)" />
+
+  <!-- Categories -->
+  <g aria-label="categories table">
+    <rect class="card" x="75" y="180" width="340" height="164" rx="13" />
+    <path class="head" d="M88 180 H402 Q415 180 415 193 V232 H75 V193 Q75 180 88 180 Z" />
+    <text class="table-name" x="95" y="210">categories</text>
+    <text class="table-note" x="95" y="226">Book classification</text>
+    <line class="rowline" x1="75" y1="270" x2="415" y2="270" />
+    <line class="rowline" x1="75" y1="307" x2="415" y2="307" />
+    <text class="field" x="95" y="257">id</text><text class="detail" x="230" y="257">INTEGER · PK</text>
+    <text class="field" x="95" y="294">name</text><text class="detail" x="230" y="294">TEXT · UNIQUE · NOT NULL</text>
+    <text class="detail" x="95" y="330">A category can be assigned to many books.</text>
+  </g>
+
+  <!-- Books -->
+  <g aria-label="books table">
+    <rect class="card" x="480" y="120" width="480" height="350" rx="13" />
+    <path class="head" d="M493 120 H947 Q960 120 960 133 V172 H480 V133 Q480 120 493 120 Z" />
+    <text class="table-name" x="500" y="150">books</text>
+    <text class="table-note" x="500" y="166">Catalogue records and physical copy counts</text>
+    <line class="rowline" x1="480" y1="210" x2="960" y2="210" />
+    <line class="rowline" x1="480" y1="247" x2="960" y2="247" />
+    <line class="rowline" x1="480" y1="284" x2="960" y2="284" />
+    <line class="rowline" x1="480" y1="321" x2="960" y2="321" />
+    <line class="rowline" x1="480" y1="358" x2="960" y2="358" />
+    <line class="rowline" x1="480" y1="395" x2="960" y2="395" />
+    <line class="rowline" x1="480" y1="432" x2="960" y2="432" />
+    <text class="field" x="500" y="197">id</text><text class="detail" x="700" y="197">INTEGER · PK</text>
+    <text class="field" x="500" y="234">title</text><text class="detail" x="700" y="234">TEXT · NOT NULL</text>
+    <text class="field" x="500" y="271">author</text><text class="detail" x="700" y="271">TEXT · NOT NULL</text>
+    <text class="field" x="500" y="308">isbn</text><text class="detail" x="700" y="308">TEXT · UNIQUE · nullable</text>
+    <text class="field" x="500" y="345">category_id</text><text class="detail" x="700" y="345">INTEGER · nullable FK → categories.id</text>
+    <text class="field" x="500" y="382">description</text><text class="detail" x="700" y="382">TEXT · NOT NULL · default ''</text>
+    <text class="field" x="500" y="419">total_copies</text><text class="detail" x="700" y="419">INTEGER · NOT NULL · ≥ 0</text>
+    <text class="table-note" x="500" y="453">Availability is calculated from active loan records.</text>
+  </g>
+
+  <!-- Users are deliberately separate from library member records. -->
+  <g aria-label="users table">
+    <rect class="card" x="1130" y="180" width="340" height="201" rx="13" />
+    <path class="head-auth" d="M1143 180 H1457 Q1470 180 1470 193 V232 H1130 V193 Q1130 180 1143 180 Z" />
+    <text class="table-name" x="1150" y="210">users</text>
+    <text class="table-note" x="1150" y="226">Administrator authentication</text>
+    <line class="rowline" x1="1130" y1="270" x2="1470" y2="270" />
+    <line class="rowline" x1="1130" y1="307" x2="1470" y2="307" />
+    <text class="field" x="1150" y="257">id</text><text class="detail" x="1280" y="257">INTEGER · PK</text>
+    <text class="field" x="1150" y="294">username</text><text class="detail" x="1280" y="294">TEXT · UNIQUE · NOT NULL</text>
+    <text class="field" x="1150" y="331">password_hash</text><text class="detail" x="1280" y="331">TEXT · NOT NULL</text>
+    <text class="table-note" x="1150" y="361">Not the same as a library member account.</text>
+  </g>
+
+  <!-- Members -->
+  <g aria-label="members table">
+    <rect class="card" x="75" y="630" width="430" height="350" rx="13" />
+    <path class="head" d="M88 630 H492 Q505 630 505 643 V682 H75 V643 Q75 630 88 630 Z" />
+    <text class="table-name" x="95" y="660">members</text>
+    <text class="table-note" x="95" y="676">People registered with the library</text>
+    <line class="rowline" x1="75" y1="720" x2="505" y2="720" />
+    <line class="rowline" x1="75" y1="757" x2="505" y2="757" />
+    <line class="rowline" x1="75" y1="794" x2="505" y2="794" />
+    <line class="rowline" x1="75" y1="831" x2="505" y2="831" />
+    <line class="rowline" x1="75" y1="868" x2="505" y2="868" />
+    <line class="rowline" x1="75" y1="905" x2="505" y2="905" />
+    <text class="field" x="95" y="707">id</text><text class="detail" x="260" y="707">INTEGER · PK</text>
+    <text class="field" x="95" y="744">name</text><text class="detail" x="260" y="744">TEXT · NOT NULL</text>
+    <text class="field" x="95" y="781">email</text><text class="detail" x="260" y="781">TEXT · UNIQUE · NOT NULL</text>
+    <text class="field" x="95" y="818">phone</text><text class="detail" x="260" y="818">TEXT · NOT NULL · default ''</text>
+    <text class="field" x="95" y="855">address</text><text class="detail" x="260" y="855">TEXT · NOT NULL · default ''</text>
+    <text class="field" x="95" y="892">membership_date</text><text class="detail" x="260" y="892">TEXT · NOT NULL</text>
+    <text class="field" x="95" y="929">active</text><text class="detail" x="260" y="929">INTEGER · NOT NULL · 0/1 · default 1</text>
+    <text class="table-note" x="95" y="958">Members do not use the admin login table.</text>
+  </g>
+
+  <!-- Loans -->
+  <g aria-label="loans table">
+    <rect class="card" x="700" y="630" width="650" height="388" rx="13" />
+    <path class="head" d="M713 630 H1337 Q1350 630 1350 643 V682 H700 V643 Q700 630 713 630 Z" />
+    <text class="table-name" x="720" y="660">loans</text>
+    <text class="table-note" x="720" y="676">Issue and return history · records are kept after return</text>
+    <line class="rowline" x1="700" y1="720" x2="1350" y2="720" />
+    <line class="rowline" x1="700" y1="757" x2="1350" y2="757" />
+    <line class="rowline" x1="700" y1="794" x2="1350" y2="794" />
+    <line class="rowline" x1="700" y1="831" x2="1350" y2="831" />
+    <line class="rowline" x1="700" y1="868" x2="1350" y2="868" />
+    <line class="rowline" x1="700" y1="905" x2="1350" y2="905" />
+    <line class="rowline" x1="700" y1="942" x2="1350" y2="942" />
+    <text class="field" x="720" y="707">id</text><text class="detail" x="930" y="707">INTEGER · PK</text>
+    <text class="field" x="720" y="744">book_id</text><text class="detail" x="930" y="744">INTEGER · FK → books.id · NOT NULL</text>
+    <text class="field" x="720" y="781">member_id</text><text class="detail" x="930" y="781">INTEGER · FK → members.id · NOT NULL</text>
+    <text class="field" x="720" y="818">issue_date</text><text class="detail" x="930" y="818">TEXT · NOT NULL</text>
+    <text class="field" x="720" y="855">due_date</text><text class="detail" x="930" y="855">TEXT · NOT NULL</text>
+    <text class="field" x="720" y="892">return_date</text><text class="detail" x="930" y="892">TEXT · nullable</text>
+    <text class="field" x="720" y="929">fine_amount</text><text class="detail" x="930" y="929">REAL · NOT NULL · default 0</text>
+    <text class="field" x="720" y="966">status</text><text class="detail" x="930" y="966">TEXT · NOT NULL · default issued · CHECK</text>
+  </g>
+
+  <!-- Relationship labels are placed in open space and never over table text. -->
+  <rect x="420" y="237" width="52" height="23" rx="11" fill="#ffffff" stroke="#d6deea" />
+  <text class="cardinality" x="432" y="253">0..1</text>
+  <rect x="420" y="270" width="52" height="23" rx="11" fill="#ffffff" stroke="#d6deea" />
+  <text class="cardinality" x="432" y="286">0..*</text>
+
+  <rect x="775" y="480" width="52" height="23" rx="11" fill="#ffffff" stroke="#d6deea" />
+  <text class="cardinality" x="787" y="496">1</text>
+  <rect x="1018" y="584" width="52" height="23" rx="11" fill="#ffffff" stroke="#d6deea" />
+  <text class="cardinality" x="1030" y="600">0..*</text>
+  <rect x="512" y="785" width="52" height="23" rx="11" fill="#ffffff" stroke="#d6deea" />
+  <text class="cardinality" x="524" y="801">1</text>
+  <rect x="642" y="785" width="52" height="23" rx="11" fill="#ffffff" stroke="#d6deea" />
+  <text class="cardinality" x="654" y="801">0..*</text>
+
+  <circle cx="78" cy="1060" r="5" fill="#315fce" />
+  <text class="legend" x="92" y="1064">PK primary key</text>
+  <path d="M220 1054 L232 1060 L220 1066 M220 1060 H232" fill="none" stroke="#315fce" stroke-width="1.6" />
+  <text class="legend" x="243" y="1064">FK foreign key</text>
+  <text class="footnote" x="420" y="1064">Availability = total copies − active loans · Fine = overdue days × ₹5</text>
+</svg>

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}{% block title %}Dashboard · LibraTrack{% endblock %}{% block content %}<div
+    class="page-heading">
+    <div>
+        <h1>Good day, {{ session.get('username') }}</h1>
+        <p>Here’s what’s happening at your library.</p>
+    </div><a class="btn btn-primary" href="{{ url_for('loans') }}">＋ Issue a book</a>
+</div>
+<div class="row g-3 mb-4">{% for label,key,icon in [('Total
+    copies','books','▤'),('Available','available','✓'),('Members','members','♙'),('Currently
+    issued','issued','↗'),('Overdue','overdue','!')] %}<div class="col-sm-6 col-xl">
+        <div class="stat-card">
+            <div class="stat-icon">{{ icon }}</div>
+            <div class="text-muted small">{{ label }}</div>
+            <div class="stat-number">{{ stats[key] }}</div>
+        </div>
+    </div>{% endfor %}</div>
+<div class="panel">
+    <div class="panel-heading">
+        <h2>Recent borrowing activity</h2><a href="{{ url_for('reports',type='history') }}">Full history →</a>
+    </div>{% if recent %}<div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Issued</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>{% for l in recent %}<tr>
+                    <td class="fw-semibold">{{ l.title }}</td>
+                    <td>{{ l.name }}</td>
+                    <td>{{ l.issue_date }}</td>
+                    <td>{{ l.due_date }}</td>
+                    <td><span
+                            class="badge {{ 'badge-green' if l.return_date else ('badge-red' if l.due_date < today else 'badge-blue') }}">{{
+                            'Returned' if l.return_date else ('Overdue' if l.due_date < today else 'Issued' ) }}</span>
+                    </td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>{% else %}<p class="empty">No borrowing activity yet.</p>{% endif %}
+</div>{% endblock %}

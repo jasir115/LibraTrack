@@ -1,0 +1,72 @@
+{% extends 'base.html' %}{% block title %}Members · LibraTrack{% endblock %}{% block content %}<div
+    class="page-heading">
+    <div>
+        <h1>Members</h1>
+        <p>Manage registrations and membership status.</p>
+    </div><button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#addMember">＋ Register
+        member</button>
+</div>
+<div class="collapse mb-3" id="addMember">
+    <div class="panel">
+        <h2 class="mb-3">Member details</h2>
+        <form method="post" class="row g-3"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% for f,l
+            in [('name','Full name'),('email','Email'),('phone','Phone'),('address','Address')] %}<div class="col-md-3">
+                <label class="form-label">{{ l }}</label><input class="form-control" name="{{ f }}" type="{{ 'email' if f == 'email' else ('tel' if f == 'phone' else 'text') }}" maxlength="{{ {'name':100,'email':254,'phone':40,'address':500}[f] }}" {% if f in
+                    ['name','email'] %}required{% endif %}></div>{% endfor %}<div><button class="btn btn-primary">Save
+                    member</button></div>
+        </form>
+    </div>
+</div>
+<div class="panel mb-3">
+    <form class="search-row"><input class="form-control" name="q" value="{{ q }}"
+            placeholder="Search name, email or phone"><button class="btn btn-outline-primary">Search</button></form>
+</div>
+<div class="panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Contact</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>{% for m in members %}<tr>
+                    <td><strong>{{ m.name }}</strong>
+                        <div class="small text-muted">{{ m.address }}</div>
+                    </td>
+                    <td>{{ m.email }}<div class="small text-muted">{{ m.phone }}</div>
+                    </td>
+                    <td>{{ m.membership_date }}</td>
+                    <td><span class="badge {{ 'badge-green' if m.active else 'badge-red' }}">{{ 'Active' if m.active
+                            else 'Inactive' }}</span></td>
+                    <td><div class="d-flex flex-wrap gap-1"><a class="btn btn-sm btn-outline-primary"
+                            href="{{ url_for('reports',type='history',member_id=m.id) }}">History</a> <button
+                            class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse"
+                            data-bs-target="#edit{{ m.id }}">Edit</button>
+                        <form method="post" class="m-0"><input type="hidden" name="csrf_token"
+                                value="{{ csrf_token() }}"><input type="hidden" name="action" value="status"><input
+                                type="hidden" name="id" value="{{ m.id }}"><button
+                                class="btn btn-sm btn-outline-warning">{{ 'Deactivate' if m.active else 'Activate'
+                                }}</button></form>
+                        <form method="post" action="{{ url_for('delete_member',member_id=m.id) }}" class="m-0" onsubmit="return confirm('Delete this member if they have no borrowing history?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form>
+                    </div></td>
+                </tr>
+                <tr class="collapse" id="edit{{ m.id }}">
+                    <td colspan="5">
+                        <form method="post" class="row g-2"><input type="hidden" name="csrf_token"
+                                value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ m.id }}">{% for f in
+                            ['name','email','phone','address'] %}<div class="col"><input class="form-control"
+                                    name="{{ f }}" value="{{ m[f] }}" type="{{ 'email' if f == 'email' else ('tel' if f == 'phone' else 'text') }}" maxlength="{{ {'name':100,'email':254,'phone':40,'address':500}[f] }}" {% if f in ['name','email'] %}required{% endif %}></div>{% endfor %}<div class="col-auto"><button
+                                    class="btn btn-primary btn-sm">Save</button></div>
+                        </form>
+                    </td>
+                </tr>{% else %}<tr>
+                    <td colspan="5" class="empty">No members found.</td>
+                </tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>{% endblock %}
