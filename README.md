@@ -101,13 +101,9 @@ SQLite foreign-key enforcement is enabled on each database connection. Loan reco
 
 Form changes use POST requests and include CSRF tokens. SQL statements use parameter placeholders for submitted values.
 
-## Screenshots
-
-Screenshots are not included yet. Add images here after capturing the dashboard, catalogue, and loan pages, for example under `docs/screenshots/`.
-
 ## Deploying on Render (optional)
 
-Create a Python web service connected to the GitHub repository.
+Create a Python web service connected to the LibraTrack GitHub repository.
 
 - Build command: `pip install -r requirements.txt`
 - Start command: `gunicorn --bind 0.0.0.0:$PORT app:app`
@@ -116,21 +112,29 @@ Create a Python web service connected to the GitHub repository.
 
 Render's ordinary service filesystem can be ephemeral, so a local SQLite database file may not survive redeploys or restarts. Use a persistent disk where available or move to a hosted database such as PostgreSQL for durable production data. This project currently uses SQLite only.
 
-## Publish to a public GitHub repository
+## GitHub repository
 
-This project folder already has a local Git repository initialized. Create an empty public repository on GitHub, then run these commands here, replacing the example URL with your repository URL:
+Source code: [github.com/jasir115/LibraTrack](https://github.com/jasir115/LibraTrack)
+
+Clone the project with:
+
+```bash
+git clone https://github.com/jasir115/LibraTrack.git
+cd LibraTrack
+```
+
+To publish changes from your existing local clone, review what will be staged, commit, and push to the configured `origin` remote:
 
 ```bash
 git status --short
-git add .
+git add -A
+git diff --cached --check
 git diff --cached --name-only
-git commit -m "Build LibraTrack library management system"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/LibraTrack.git
-git push -u origin main
+git commit -m "Describe your change"
+git push origin main
 ```
 
-Check the staged file list before committing. `.gitignore` excludes local databases, virtual environments, `.env`, and Python cache files. Never add a real secret key or private data. These commands publish only after you run the final push; I have not created a remote or pushed this project.
+`.gitignore` excludes local databases, virtual environments, `.env` files, and Python cache files. Check the staged file list before committing; never stage a real secret key or private data. If public access is required, open the repository in a signed-out browser to confirm its visibility.
 
 ## Potential next steps
 
